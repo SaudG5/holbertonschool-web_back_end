@@ -4,7 +4,7 @@ Module that provides a Server class with deletion-resilient
 hypermedia pagination of a dataset of baby names.
 """
 import csv
-from typing import Any, Dict, List, Optional
+from typing import Dict, List
 
 
 class Server:
@@ -39,8 +39,7 @@ class Server:
             }
         return self.__indexed_dataset
 
-    def get_hyper_index(self, index: Optional[int] = None,
-                        page_size: int = 10) -> Dict[str, Any]:
+    def get_hyper_index(self, index: int = None, page_size: int = 10) -> Dict:
         """
         Return a page of the dataset starting at the given index, skipping
         deleted rows, along with the next index to query.
